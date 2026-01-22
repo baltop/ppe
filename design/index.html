@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLog - All Posts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background-color: #e5e7eb; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #d1d5db; }
+        body { animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="group flex items-center gap-2">
+                <div class="w-8 h-8 bg-gray-900 text-white flex items-center justify-center rounded-lg font-bold text-lg group-hover:bg-brand-500 transition-colors duration-300">V</div>
+                <span class="font-bold text-xl tracking-tight text-gray-900 group-hover:text-brand-600 transition-colors">VLog</span>
+            </a>
+            <a href="form.html" class="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 hover:bg-brand-600 text-white text-sm font-medium rounded-lg transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                New Post
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        
+        <!-- Header Section -->
+        <!-- Simple text hierarchy to guide the user -->
+        <div class="mb-12 text-center sm:text-left border-b border-gray-200 pb-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 mb-2">Latest Logs</h1>
+            <p class="text-lg text-gray-500 font-serif italic">Thoughts, ideas, and daily updates.</p>
+        </div>
+
+        <!-- Posts List -->
+        <!-- Using a vertical stack for readability. Cards have subtle hover states. -->
+        <div class="space-y-8">
+
+            <!-- Post Item 1 (Has Image) -->
+            <article class="group relative flex flex-col sm:flex-row gap-6 p-6 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                <!-- Date (Mobile: Top, Desktop: Left Sidebar Style) -->
+                <div class="sm:w-32 flex-shrink-0 flex sm:flex-col items-center sm:items-start text-sm text-gray-400 font-medium">
+                    <span class="text-brand-600 font-bold">Jan 22</span>
+                    <span class="ml-2 sm:ml-0">2026</span>
+                </div>
+                
+                <div class="flex-grow space-y-3">
+                    <h2 class="text-2xl font-bold text-gray-900 group-hover:text-brand-600 transition-colors">
+                        <a href="show.html" class="focus:outline-none">
+                            <span class="absolute inset-0" aria-hidden="true"></span>
+                            Reflections on Minimalist Architecture
+                        </a>
+                    </h2>
+                    
+                    <!-- Content Preview -->
+                    <p class="text-gray-600 font-serif leading-relaxed line-clamp-2">
+                        Today I walked through the new library downtown. It's fascinating how empty space can feel so heavy with meaning. The way the light hits the concrete walls creates a texture that changes throughout the day...
+                    </p>
+                    
+                    <!-- Metadata / Tags -->
+                    <div class="flex items-center gap-4 text-xs font-bold tracking-wide uppercase text-gray-400 pt-2">
+                        <span>#Design</span>
+                        <span>•</span>
+                        <span>5 min read</span>
+                    </div>
+                </div>
+
+                <!-- Thumbnail (Optional) -->
+                <!-- Square thumbnail keeps the rhythm consistent -->
+                <div class="hidden sm:block w-32 h-32 flex-shrink-0 rounded-xl overflow-hidden bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&q=80&w=200&h=200" alt="Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+            </article>
+
+            <!-- Post Item 2 (Text Only) -->
+            <article class="group relative flex flex-col sm:flex-row gap-6 p-6 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                <div class="sm:w-32 flex-shrink-0 flex sm:flex-col items-center sm:items-start text-sm text-gray-400 font-medium">
+                    <span class="text-gray-900 font-bold">Jan 20</span>
+                    <span class="ml-2 sm:ml-0">2026</span>
+                </div>
+                
+                <div class="flex-grow space-y-3">
+                    <h2 class="text-2xl font-bold text-gray-900 group-hover:text-brand-600 transition-colors">
+                        <a href="show.html" class="focus:outline-none">
+                            <span class="absolute inset-0" aria-hidden="true"></span>
+                            Switching to Ruby on Rails 8
+                        </a>
+                    </h2>
+                    <p class="text-gray-600 font-serif leading-relaxed line-clamp-2">
+                        The new features in Rails 8 are incredible. I've been experimenting with the new solid cache and queue adapters. It feels like the framework is getting back to its roots of "it just works" but with modern...
+                    </p>
+                    <div class="flex items-center gap-4 text-xs font-bold tracking-wide uppercase text-gray-400 pt-2">
+                        <span>#Code</span>
+                        <span>•</span>
+                        <span>12 min read</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post Item 3 -->
+            <article class="group relative flex flex-col sm:flex-row gap-6 p-6 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                <div class="sm:w-32 flex-shrink-0 flex sm:flex-col items-center sm:items-start text-sm text-gray-400 font-medium">
+                    <span class="text-gray-900 font-bold">Jan 18</span>
+                    <span class="ml-2 sm:ml-0">2026</span>
+                </div>
+                
+                <div class="flex-grow space-y-3">
+                    <h2 class="text-2xl font-bold text-gray-900 group-hover:text-brand-600 transition-colors">
+                        <a href="show.html" class="focus:outline-none">
+                            <span class="absolute inset-0" aria-hidden="true"></span>
+                            Morning Coffee Notes
+                        </a>
+                    </h2>
+                    <p class="text-gray-600 font-serif leading-relaxed line-clamp-2">
+                        Just a quick note to remember the beans I bought today: Ethiopian Yirgacheffe. Notes of blueberry and jasmine. Definitely need to dial in the grind size a bit finer next time.
+                    </p>
+                    <div class="flex items-center gap-4 text-xs font-bold tracking-wide uppercase text-gray-400 pt-2">
+                        <span>#Life</span>
+                        <span>•</span>
+                        <span>1 min read</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Pagination -->
+        <!-- Simple previous/next navigation -->
+        <div class="mt-12 flex justify-center">
+            <nav class="inline-flex rounded-md shadow-sm" aria-label="Pagination">
+                <a href="#" class="relative inline-flex items-center px-4 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                    Previous
+                </a>
+                <a href="#" class="relative inline-flex items-center px-4 py-2 border-t border-b border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                    1
+                </a>
+                <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-blue-50 text-sm font-medium text-brand-600 hover:bg-blue-100">
+                    2
+                </a>
+                <a href="#" class="relative inline-flex items-center px-4 py-2 border-t border-b border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                    3
+                </a>
+                <span class="relative inline-flex items-center px-4 py-2 border-t border-b border-gray-300 bg-white text-sm font-medium text-gray-700">
+                    ...
+                </span>
+                <a href="#" class="relative inline-flex items-center px-4 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                    Next
+                </a>
+            </nav>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-gray-200 bg-white py-8 mt-auto">
+        <div class="max-w-4xl mx-auto px-4 text-center text-sm text-gray-500">
+            <p>&copy; 2026 VLog. Simple text-based logging.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

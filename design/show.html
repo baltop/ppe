@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLog - Reflections on Minimalist Architecture</title>
+    <!-- Enable Typography Plugin for rich text styling -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                        }
+                    },
+                    typography: (theme) => ({
+                        DEFAULT: {
+                            css: {
+                                color: theme('colors.gray.800'),
+                                fontFamily: theme('fontFamily.serif'), // Use Serif for body text
+                                h1: {
+                                    fontFamily: theme('fontFamily.sans'), // Use Sans for headings
+                                    fontWeight: '700',
+                                    color: theme('colors.gray.900'),
+                                },
+                                h2: {
+                                    fontFamily: theme('fontFamily.sans'),
+                                    fontWeight: '600',
+                                    color: theme('colors.gray.900'),
+                                },
+                                blockquote: {
+                                    borderLeftColor: theme('colors.brand.500'),
+                                    fontStyle: 'italic',
+                                },
+                                a: {
+                                    color: theme('colors.brand.600'),
+                                    '&:hover': {
+                                        color: theme('colors.brand.500'),
+                                    },
+                                },
+                            },
+                        },
+                    }),
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background-color: #e5e7eb; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #d1d5db; }
+        body { animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="group flex items-center gap-2">
+                <div class="w-8 h-8 bg-gray-900 text-white flex items-center justify-center rounded-lg font-bold text-lg group-hover:bg-brand-500 transition-colors duration-300">V</div>
+                <span class="font-bold text-xl tracking-tight text-gray-900 group-hover:text-brand-600 transition-colors">VLog</span>
+            </a>
+            <a href="form.html" class="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 hover:bg-brand-600 text-white text-sm font-medium rounded-lg transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                New Post
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        
+        <!-- Back Navigation -->
+        <!-- Subtle back link that sits outside the main reading flow -->
+        <div class="mb-8">
+            <a href="index.html" class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-brand-600 transition-colors group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 transform group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                Back to Logs
+            </a>
+        </div>
+
+        <article class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-gray-100">
+            <!-- Article Header -->
+            <header class="mb-10 text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-3 text-sm text-gray-400 font-bold uppercase tracking-wider mb-4">
+                    <span class="text-brand-600">Jan 22, 2026</span>
+                    <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                    <span>#Design</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-gray-900 leading-tight mb-6">
+                    Reflections on Minimalist Architecture
+                </h1>
+                
+                <!-- Author/Meta (Optional for personal blog but nice for layout balance) -->
+                <div class="flex items-center justify-center sm:justify-start gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 font-bold">A</div>
+                    <div class="text-sm">
+                        <p class="font-bold text-gray-900">Antigravity</p>
+                        <p class="text-gray-500">Designer & Developer</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Featured Image -->
+            <!-- Full width within the card for impact -->
+            <figure class="mb-10 -mx-8 sm:-mx-12">
+                <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&q=80&w=1200" alt="Minimalist concrete architecture" class="w-full h-[400px] object-cover sm:rounded-none">
+                <figcaption class="text-center text-sm text-gray-400 italic mt-3 px-8">Photo by Unsplash</figcaption>
+            </figure>
+
+            <!-- Article Content -->
+            <!-- Using Tailwind Typography (prose) for perfect readability -->
+            <div class="prose prose-lg prose-gray max-w-none prose-headings:font-sans prose-headings:font-bold prose-p:font-serif prose-p:text-gray-600 prose-a:text-brand-600 hover:prose-a:text-brand-500">
+                <p>
+                    Today I walked through the new library downtown. It's fascinating how empty space can feel so heavy with meaning. The way the light hits the concrete walls creates a texture that changes throughout the day.
+                </p>
+                <p>
+                    Minimalism isn't just about removing things; it's about adding focus. When you strip away the decoration, you are left with the raw structure, the material, and the space itself.
+                </p>
+                
+                <h2>The Power of Negative Space</h2>
+                <p>
+                    In UI design, we often fear whitespace. Clients ask to "fill the gap" or "make use of the real estate". But in architecture, that empty space is the luxury. It's the breath.
+                </p>
+                
+                <blockquote>
+                    "Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away." — Antoine de Saint-Exupéry
+                </blockquote>
+                
+                <p>
+                    I want to bring this feeling into my digital work. Less noise, more signal. Typography that breathes. Colors that serve a purpose rather than just decoration.
+                </p>
+
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>Structure over decoration</li>
+                    <li>Light as a material</li>
+                    <li>Space as a feature, not a bug</li>
+                </ul>
+
+                <p>
+                    Until tomorrow.
+                </p>
+            </div>
+            
+            <!-- Tags/Footer -->
+            <div class="mt-12 pt-8 border-t border-gray-100 flex justify-between items-center">
+                <div class="flex gap-2">
+                    <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-bold uppercase rounded-full tracking-wide">Design</span>
+                    <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-bold uppercase rounded-full tracking-wide">Minimalism</span>
+                </div>
+                
+                <!-- Share/Action Buttons -->
+                <div class="flex gap-4">
+                   <button class="text-gray-400 hover:text-brand-600 transition-colors">
+                       <span class="sr-only">Like</span>
+                       <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                       </svg>
+                   </button>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <footer class="border-t border-gray-200 bg-white py-8 mt-auto">
+        <div class="max-w-4xl mx-auto px-4 text-center text-sm text-gray-500">
+            <p>&copy; 2026 VLog. Simple text-based logging.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
