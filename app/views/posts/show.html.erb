@@ -11,7 +11,7 @@
   <% if @post.images.attached? %>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
       <% @post.images.each do |image| %>
-        <%= image_tag image, class: "w-full rounded shadow-sm" %>
+        <%= image_tag image.variant(resize_to_limit: [1200, 1200]), class: "w-full rounded shadow-sm" %>
       <% end %>
     </div>
   <% end %>

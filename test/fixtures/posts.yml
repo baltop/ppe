@@ -1,9 +1,9 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  title: MyString
-  content: MyText
+  title: 첫 번째 로그
+  content: 이것은 첫 번째 로그의 내용입니다.
+  created_at: <%= 1.day.ago %>
 
 two:
-  title: MyString
-  content: MyText
+  title: 두 번째 로그
+  content: 이것은 두 번째 로그의 내용입니다.
+  created_at: <%= Time.now %>

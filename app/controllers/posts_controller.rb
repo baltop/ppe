@@ -2,8 +2,6 @@ class PostsController < ApplicationController
   before_action :set_post, only: [ :show, :edit, :update, :destroy, :delete_image ]
   before_action :require_passcode, only: [ :new, :create, :edit, :update, :destroy, :delete_image ]
 
-  PASSCODE = "pcdcac"
-
   def index
     @posts = Post.with_attached_images.all
   end
@@ -55,7 +53,7 @@ class PostsController < ApplicationController
   end
 
   def verify_passcode
-    if params[:passcode] == PASSCODE
+    if params[:passcode] == admin_passcode
       session[:passcode_verified] = true
       redirect_to params[:return_to] || new_post_path, notice: "인증되었습니다."
     else
@@ -66,6 +64,10 @@ class PostsController < ApplicationController
   end
 
   private
+
+  def admin_passcode
+    ENV["ADMIN_PASSCODE"] || "pcdcac"
+  end
 
   def set_post
     @post = Post.find(params[:id])
